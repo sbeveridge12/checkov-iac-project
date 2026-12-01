@@ -1,0 +1,22 @@
+# Python and editor
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+
+# Terraform state and local downloads (may contain secrets)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Scanner outputs / screenshots (only commit reviewed, non-sensitive evidence)
+checkov_output*
+*.sarif
+.DS_Store
+
+presentation/
+docs/

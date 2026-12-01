@@ -1,0 +1,2 @@
+# Compatible Checkov 3.x release. Pin a reviewed patch version in production.
+checkov>=3.2,<4
