@@ -1,4 +1,4 @@
-# Training-only Terraform. This project uses static scanning; do NOT deploy.
+# INTENTIONALLY INSECURE TRAINING EXAMPLE. DO NOT DEPLOY TO AWS.
 terraform {
   required_version = ">= 1.5.0"
 
@@ -23,10 +23,10 @@ resource "aws_s3_bucket" "training" {
 resource "aws_s3_bucket_public_access_block" "training" {
   bucket = aws_s3_bucket.training.id
 
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
 }
 
 # CKV_AWS_24: SSH must not be open to the internet.
@@ -40,6 +40,6 @@ resource "aws_security_group" "training" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["10.0.1.0/24"]
+    cidr_blocks = ["0.0.0.0/0"]
   }
 }
